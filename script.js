@@ -78,6 +78,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     closeCart.addEventListener('click', closeCartModal);
     checkoutBtn.addEventListener('click', checkout);
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
     
     // Close modal when clicking outside
     window.addEventListener('click', function(event) {
