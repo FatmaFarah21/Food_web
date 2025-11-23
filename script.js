@@ -627,6 +627,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // Set video properties
         heroVideo.loop = true;
         heroVideo.muted = true; // Start muted to ensure autoplay
+        heroVideo.setAttribute('playsinline', '');
+        heroVideo.setAttribute('webkit-playsinline', '');
+        heroVideo.playsInline = true;
         
         // Handle video ended event to ensure looping
         heroVideo.addEventListener('ended', function() {
