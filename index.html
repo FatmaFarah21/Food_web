@@ -29,12 +29,21 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <video autoplay loop id="heroVideo">
+            <source src="videos/VIDEO-2025-11-23-14-47-07.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
         <div class="container">
             <div class="hero-content">
                 <h1>Delicious Food Delivered to Your Doorstep</h1>
                 <p>Order from our wide selection of mouth-watering dishes prepared by top chefs</p>
                 <a href="menu.html" class="btn-primary">Order Now</a>
             </div>
+        </div>
+        <div class="video-overlay" id="soundIndicator">
+            <button class="play-btn" id="unmuteButton">
+                <i class="fas fa-volume-mute"></i> Click to Unmute
+            </button>
         </div>
     </section>
 
@@ -65,6 +74,37 @@
             <h2>Featured Items</h2>
             <div class="food-grid" id="featuredFoods">
                 <!-- Featured items will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos">
+        <div class="container">
+            <h2>Our Food in Action</h2>
+            <p>Watch our delicious dishes being prepared by our expert chefs</p>
+            <div class="video-grid">
+                <div class="video-card">
+                    <video controls>
+                        <source src="videos/VIDEO-2025-11-23-14-56-37.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <h3>Chef's Special</h3>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="videos/VIDEO-2025-11-23-14-57-41.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <h3>Food Preparation</h3>
+                </div>
+                <div class="video-card">
+                    <video controls>
+                        <source src="videos/VIDEO-2025-11-23-14-59-40.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <h3>Delicious Results</h3>
+                </div>
             </div>
         </div>
     </section>

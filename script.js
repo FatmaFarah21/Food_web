@@ -583,3 +583,87 @@ if (document.querySelector('.contact-page')) {
         }
     });
 }
+
+// Add scroll animation functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Elements to animate on scroll
+    const animateOnScrollElements = document.querySelectorAll(
+        '.category-card, .food-card, .video-card, .footer-section'
+    );
+
+    // Add scroll event listener
+    window.addEventListener('scroll', function() {
+        animateOnScroll();
+    });
+
+    // Initial check in case elements are already in view
+    animateOnScroll();
+
+    function animateOnScroll() {
+        const triggerBottom = window.innerHeight * 0.8;
+        const triggerTop = window.innerHeight * 0.2;
+        
+        animateOnScrollElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+            const elementBottom = element.getBoundingClientRect().bottom;
+            
+            // Fade in when element comes into view from bottom
+            if (elementTop < triggerBottom && elementBottom > 0) {
+                element.classList.add('visible');
+            } 
+            // Fade out when element goes out of view from top
+            else if (elementTop >= window.innerHeight || elementBottom <= 0) {
+                element.classList.remove('visible');
+            }
+        });
+    }
+    
+    // Ensure hero video loops seamlessly and handle playback
+    const heroVideo = document.getElementById('heroVideo');
+    const unmuteButton = document.getElementById('unmuteButton');
+    const soundIndicator = document.getElementById('soundIndicator');
+    
+    if (heroVideo) {
+        // Set video properties
+        heroVideo.loop = true;
+        heroVideo.muted = true; // Start muted to ensure autoplay
+        
+        // Handle video ended event to ensure looping
+        heroVideo.addEventListener('ended', function() {
+            this.currentTime = 0;
+            this.play();
+        });
+        
+        // Handle potential playback errors
+        heroVideo.addEventListener('error', function() {
+            console.log('Video error occurred, attempting to reload');
+            this.load();
+            this.play();
+        });
+        
+        // Try to play the video
+        heroVideo.play().catch(function(error) {
+            console.log('Autoplay failed:', error);
+        });
+        
+        // Handle unmute button click
+        if (unmuteButton) {
+            unmuteButton.addEventListener('click', function() {
+                heroVideo.muted = false;
+                soundIndicator.style.display = 'none';
+            });
+        }
+        
+        // Also unmute on any user interaction with the page
+        document.body.addEventListener('click', function enableSound() {
+            if (heroVideo.muted) {
+                heroVideo.muted = false;
+                if (soundIndicator) {
+                    soundIndicator.style.display = 'none';
+                }
+            }
+            // Remove the event listener after first interaction
+            document.body.removeEventListener('click', enableSound);
+        }, { once: true });
+    }
+});
